@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2f3033",
+                        "on-secondary-container": "#636451",
+                        "outline": "#74777f",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "primary": "#000a1e",
+                        "surface-tint": "#465f88",
+                        "secondary-container": "#e1e1c9",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-secondary-fixed-variant": "#474836",
+                        "inverse-primary": "#aec7f6",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-variant": "#e3e2e6",
+                        "on-primary-container": "#708ab5",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dad9dd",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1b1e",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#202222",
+                        "tertiary-fixed": "#e3e2e2",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "primary-container": "#002147",
+                        "surface-container-low": "#f4f3f7",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#efedf1",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#e3e2e6",
+                        "secondary": "#5e604d",
+                        "outline-variant": "#c4c6cf",
+                        "surface": "#faf9fd",
+                        "surface-bright": "#faf9fd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1a1b1e",
+                        "on-surface-variant": "#44474e",
+                        "surface-container-high": "#e9e7eb",
+                        "on-primary-fixed": "#001b3d",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "background": "#faf9fd",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "tertiary": "#0a0b0c",
+                        "inverse-on-surface": "#f1f0f4",
+                        "on-tertiary-container": "#898989",
+                        "primary-fixed-dim": "#aec7f6",
+                        "matte-gold": "#C5B358"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1200px",
+                        "section-gap": "128px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .gold-button {
+            background-color: #C5B358;
+            color: #000a1e;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0, 10, 30, 0.9) 0%, rgba(0, 10, 30, 0.4) 100%);
+        }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar Section -->
+<header class="bg-surface/95 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant/30">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container mx-auto h-20">
+<div class="flex items-center gap-4">
+<img alt="Estudio García Macchi Logo" class="h-12 w-auto" src="data:image/png;base64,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"/>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-matte-gold pb-1 font-body-md text-body-md" href="#">Inicio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#areas">Áreas de práctica</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#estudio">El estudio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#testimonios">Testimonios</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#faq">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#contacto">Contacto</a>
+</nav>
+<div class="flex flex-col items-end gap-1">
+<div class="hidden md:flex items-center gap-2 text-primary font-bold text-body-md">
+<span class="material-symbols-outlined text-matte-gold" style="font-size: 18px;">call</span>
+<span>249 4600077</span>
+</div>
+<a class="gold-button px-6 py-2 rounded-lg font-bold hover:opacity-90 transition-all scale-95 md:scale-100" href="https://wa.me/542494600077" target="_blank">
+                    Agendar consulta
+                </a>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center pt-20">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic, wide-angle photograph of the historic center of Tandil, Argentina, during the golden hour. The architecture shows European influences with stone details and large windows. The lighting is warm and prestigious, emphasizing the tradition and reliability of a family law firm. The image has a professional, high-end commercial aesthetic with deep navy blue tones in the shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe-G72c5pOYrKTwDhA8tNqAXm6XwDUO3ET-TBpPqtfti2z-Fm55QDMeWXbnPDr8hldrYFqVJ3TwLhfuZkJqgsw9usefm9ontnexwogO7UncHzyDpC7aeD-L8G5Iuaxf4UleCeW9rgV2SVHER-KZ4p8Nhq3ChfPpa6KEZ1L0AH22M2a5pDUhSJ4gfWNnmJPbv9D40wnD9UQrWDN0ATIRCW4qfvn0ZSn_mLr6Uu0_IbGabOixDVgfdvLtn3X6WBQuhKCgTHWiNv0S37B"/>
+<div class="absolute inset-0 hero-overlay"></div>
+</div>
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container mx-auto text-white">
+<div class="max-w-3xl">
+<div class="flex items-center gap-2 mb-6 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full w-fit">
+<span class="material-symbols-outlined text-matte-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-label-caps tracking-widest uppercase">Calificación 4.9 en Google</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">
+                    Asesoramiento jurídico con tradición y confianza en Tandil
+                </h1>
+<p class="font-body-lg text-body-lg mb-10 text-surface-variant/90 max-w-2xl">
+                    Continuamos el legado del Dr. Ricardo Daniel García con un compromiso inquebrantable por la excelencia y la cercanía. Soluciones legales modernas respaldadas por décadas de experiencia local.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="gold-button px-8 py-4 rounded-lg font-bold text-body-md hover:scale-105 transition-transform flex items-center justify-center gap-2" href="https://wa.me/542494600077" target="_blank">
+                        Agendar consulta
+                    </a>
+<a class="border-2 border-white/30 bg-white/5 backdrop-blur-sm px-8 py-4 rounded-lg font-bold text-white hover:bg-white/10 transition-all text-body-md" href="#areas">
+                        Conocer áreas de práctica
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section class="bg-primary py-12 relative z-20 -mt-16 md:-mt-20">
+<div class="max-w-container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="flex flex-col items-center text-center text-white">
+<span class="material-symbols-outlined text-matte-gold mb-3 text-4xl">history_edu</span>
+<p class="font-bold text-body-md">Tradición Familiar</p>
+<p class="text-surface-variant/60 text-sm">Décadas en la región</p>
+</div>
+<div class="flex flex-col items-center text-center text-white">
+<span class="material-symbols-outlined text-matte-gold mb-3 text-4xl">reviews</span>
+<p class="font-bold text-body-md">4.9 en Google</p>
+<p class="text-surface-variant/60 text-sm">Reseñas de clientes</p>
+</div>
+<div class="flex flex-col items-center text-center text-white">
+<span class="material-symbols-outlined text-matte-gold mb-3 text-4xl">account_balance</span>
+<p class="font-bold text-body-md">Colegio de Abogados</p>
+<p class="text-surface-variant/60 text-sm">Matriculados en Azul</p>
+</div>
+<div class="flex flex-col items-center text-center text-white">
+<span class="material-symbols-outlined text-matte-gold mb-3 text-4xl">event_available</span>
+<p class="font-bold text-body-md">Atención Sábados</p>
+<p class="text-surface-variant/60 text-sm">Flexibilidad horaria</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Practice Areas Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container mx-auto" id="areas">
+<div class="text-center mb-16">
+<span class="text-matte-gold font-label-caps uppercase tracking-widest block mb-4">Nuestros Servicios</span>
+<h2 class="font-headline-md text-headline-md text-primary">¿En qué te podemos ayudar?</h2>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="p-8 border border-outline-variant/30 hover:border-matte-gold transition-colors group bg-white">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:text-matte-gold transition-colors">family_restroom</span>
+<h3 class="font-headline-sm text-headline-sm mb-4">Familia</h3>
+<p class="text-on-surface-variant text-body-md">Divorcios, sucesiones, alimentos y regímenes de comunicación. Abordamos cada caso con la sensibilidad y reserva que merece.</p>
+</div>
+<!-- Card 2 -->
+<div class="p-8 border border-outline-variant/30 hover:border-matte-gold transition-colors group bg-white">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:text-matte-gold transition-colors">work</span>
+<h3 class="font-headline-sm text-headline-sm mb-4">Laboral</h3>
+<p class="text-on-surface-variant text-body-md">Defensa de trabajadores y empleadores. Despidos, accidentes de trabajo y conciliaciones ante el Ministerio.</p>
+</div>
+<!-- Card 3 -->
+<div class="p-8 border border-outline-variant/30 hover:border-matte-gold transition-colors group bg-white">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:text-matte-gold transition-colors">balance</span>
+<h3 class="font-headline-sm text-headline-sm mb-4">Civil y Comercial</h3>
+<p class="text-on-surface-variant text-body-md">Contratos, daños y perjuicios, ejecuciones y defensa del consumidor con visión estratégica.</p>
+</div>
+<!-- Card 4 -->
+<div class="p-8 border border-outline-variant/30 hover:border-matte-gold transition-colors group bg-white">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:text-matte-gold transition-colors">foundation</span>
+<h3 class="font-headline-sm text-headline-sm mb-4">Inmobiliario y Rural</h3>
+<p class="text-on-surface-variant text-body-md">Especialistas en el mercado de Tandil. Boletos, alquileres y litigios por tierras rurales.</p>
+</div>
+<!-- Card 5 -->
+<div class="p-8 border border-outline-variant/30 hover:border-matte-gold transition-colors group bg-white">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:text-matte-gold transition-colors">car_crash</span>
+<h3 class="font-headline-sm text-headline-sm mb-4">Accidentes</h3>
+<p class="text-on-surface-variant text-body-md">Reclamos integrales ante compañías de seguros por siniestros viales. Gestión de máxima indemnización.</p>
+</div>
+<!-- Card 6 -->
+<div class="p-8 border border-outline-variant/30 hover:border-matte-gold transition-colors group bg-white">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:text-matte-gold transition-colors">corporate_fare</span>
+<h3 class="font-headline-sm text-headline-sm mb-4">Pymes</h3>
+<p class="text-on-surface-variant text-body-md">Asesoramiento integral para empresas locales. Constitución de sociedades y auditoría legal preventiva.</p>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="bg-surface-container-low py-section-gap">
+<div class="max-w-container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Por qué confiar en nosotros</h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<span class="text-matte-gold font-bold text-xl">—</span>
+<div>
+<h4 class="font-bold text-primary mb-1">Tradición</h4>
+<p class="text-on-surface-variant">Llevamos el apellido y el prestigio de una de las firmas más respetadas de Tandil.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-matte-gold font-bold text-xl">—</span>
+<div>
+<h4 class="font-bold text-primary mb-1">Trato Personalizado</h4>
+<p class="text-on-surface-variant">En nuestro estudio no sos un número de expediente. Hablás directamente con los titulares.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-matte-gold font-bold text-xl">—</span>
+<div>
+<h4 class="font-bold text-primary mb-1">Honorarios Claros</h4>
+<p class="text-on-surface-variant">Transparencia absoluta desde la primera reunión. Sin sorpresas ni costos ocultos.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-matte-gold font-bold text-xl">—</span>
+<div>
+<h4 class="font-bold text-primary mb-1">Conocimiento Local</h4>
+<p class="text-on-surface-variant">Vínculos sólidos y presencia constante en los tribunales del Departamento Judicial Azul.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<img class="rounded-lg shadow-2xl" data-alt="A macro shot of a fountain pen resting on a leather-bound legal document with the blurred background of a classic library. The lighting is soft and professional, highlighting the texture of the paper and leather. The colors are dominated by warm browns, blacks, and a subtle matte gold accent, conveying meticulous professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH_RymkCEEcSA57fCttDEJqirtND9Aw3MAudcKAp0UwNk8A06lWLLgHIBz7dXpSON_rqi61A14pPxW4QEjzZQ0k9-RSmTInMnPusqN7-AtxWPdCBrl-AWWJeXkGTcmATNEiy0eY71-wr11NfcFFL0JPg1N_0XyTS4CA6pShrOZFqMeiFfYswrzYVyiA23yV9_Ty7kU7BJ4NzL19pFIFi9IIIrGg8RVIIhAJ0wx5EFGWP-RIh4kG1c0_Vpi06T9yPLDFbQh5t7vDXl6"/>
+<div class="absolute -bottom-8 -left-8 bg-primary p-8 rounded-lg text-white hidden md:block">
+<p class="text-display-lg font-display-lg text-matte-gold">30+</p>
+<p class="text-label-caps uppercase tracking-widest">Años de Trayectoria</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Firm Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container mx-auto" id="estudio">
+<div class="grid lg:grid-cols-2 gap-16 items-start">
+<div class="order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-4">
+<div class="bg-white border border-outline-variant/30 p-4 rounded-lg">
+<img class="w-full aspect-[3/4] object-cover rounded mb-4" alt="Dr. Federico García" src="federico.jpg"/>
+<h4 class="font-bold text-primary">Dr. Federico García</h4>
+<p class="text-on-surface-variant text-sm">Socio Fundador</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 pt-8">
+<div class="bg-white border border-outline-variant/30 p-4 rounded-lg">
+<img class="w-full aspect-[3/4] object-cover rounded mb-4" alt="Dr. Ignacio García" src="ignacio.jpg"/>
+<h4 class="font-bold text-primary">Dr. Ignacio García</h4>
+<p class="text-on-surface-variant text-sm">Socio Titular</p>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<span class="text-matte-gold font-label-caps uppercase tracking-widest block mb-4">Nuestra Historia</span>
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Un legado de justicia en Tandil</h2>
+<p class="text-on-surface-variant text-body-lg mb-6 leading-relaxed">
+                    El Estudio Jurídico García Macchi nace de la vocación heredada de una familia de leyes. Tras la trayectoria del Dr. Ricardo Daniel García, los hermanos Ignacio y Federico decidieron unir su experiencia para fundar un espacio que combine la rigurosidad del derecho tradicional con la agilidad que requiere el mundo actual.
+                </p>
+<p class="text-on-surface-variant text-body-lg mb-8 leading-relaxed">
+                    Nuestra filosofía es simple: cada caso es único. Creemos en la abogacía humana, en el contacto directo y en la construcción de soluciones que prioricen la paz social y el resguardo de los intereses de nuestros clientes en toda la región.
+                </p>
+<div class="flex items-center gap-6 p-6 border-l-4 border-matte-gold bg-primary-container/10">
+<span class="material-symbols-outlined text-primary text-4xl">verified</span>
+<p class="italic text-primary font-medium">"Mantener el prestigio a través de los resultados y el trato ético es nuestra misión diaria."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How We Work -->
+<section class="bg-primary text-white py-section-gap">
+<div class="max-w-container mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-headline-md text-headline-md mb-16">¿Cómo trabajamos?</h2>
+<div class="grid md:grid-cols-3 gap-12">
+<div class="relative flex flex-col items-center">
+<div class="hidden md:block absolute top-8 left-1/2 right-[-1.5rem] h-px bg-matte-gold/40 z-0"></div>
+<div class="w-16 h-16 bg-matte-gold text-primary rounded-full flex items-center justify-center font-display-lg mb-6 relative z-10 ring-4 ring-primary">1</div>
+<h3 class="font-headline-sm mb-4">Agendás consulta</h3>
+<p class="text-surface-variant/70">Coordinamos una reunión presencial o virtual para conocer los detalles de tu situación.</p>
+</div>
+<div class="relative flex flex-col items-center">
+<div class="hidden md:block absolute top-8 left-[-1.5rem] right-[-1.5rem] h-px bg-matte-gold/40 z-0"></div>
+<div class="w-16 h-16 bg-matte-gold text-primary rounded-full flex items-center justify-center font-display-lg mb-6 relative z-10 ring-4 ring-primary">2</div>
+<h3 class="font-headline-sm mb-4">Análisis y plan</h3>
+<p class="text-surface-variant/70">Evaluamos la viabilidad jurídica y te presentamos una estrategia clara y el presupuesto correspondiente.</p>
+</div>
+<div class="relative flex flex-col items-center">
+<div class="hidden md:block absolute top-8 left-[-1.5rem] right-1/2 h-px bg-matte-gold/40 z-0"></div>
+<div class="w-16 h-16 bg-matte-gold text-primary rounded-full flex items-center justify-center font-display-lg mb-6 relative z-10 ring-4 ring-primary">3</div>
+<h3 class="font-headline-sm mb-4">Acompañamiento</h3>
+<p class="text-surface-variant/70">Ejecutamos el plan legal manteniéndote informado en cada etapa del proceso hasta su resolución.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-section-gap bg-surface" id="testimonios">
+<div class="max-w-container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<span class="text-matte-gold font-label-caps uppercase tracking-widest block mb-4">Testimonios</span>
+<h2 class="font-headline-md text-headline-md text-primary">Lo que dicen nuestros clientes</h2>
+</div>
+<div class="bg-white border border-outline-variant/30 p-4 rounded-lg flex items-center gap-4">
+<img alt="Google" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc4YAAbESRKFHpUFAWB4lB0vinXDKpD2F60YoMv5u66EXkHLxQ2a2qZLWEDp05_VRQ2Zk0cbWY6B39sRM5IBw5HrwuaKpWGQF256CuWA3ksXY9BnJRh2M-Fu37QsdYTcwGOCo6XJGjTpIf19E8SlmaJ37zXY7fgVrPus_T080VkrdYKdaRS9HnddAXPEZ-BtN2GG4w04eoW9qAZvB8q2W0LeccDnRKGEB0rHjycGCUw6XVP6lZga2tbfhBUbPOYBLtDpiwb9cOWcw2"/>
+<div class="flex items-center text-matte-gold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-bold text-primary">4.9/5</span>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-white p-8 border border-outline-variant/30 relative">
+<span class="material-symbols-outlined text-matte-gold/20 absolute top-4 right-4 text-6xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-on-surface-variant italic mb-6">"Excelente atención. Federico me llevó un caso de sucesión complejo y siempre estuvo dispuesto a explicarme todo con paciencia. Muy recomendables en Tandil."</p>
+<p class="font-bold text-primary">— Juan Manuel P.</p>
+</div>
+<div class="bg-white p-8 border border-outline-variant/30 relative">
+<span class="material-symbols-outlined text-matte-gold/20 absolute top-4 right-4 text-6xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-on-surface-variant italic mb-6">"Profesionales de verdad. Me ayudaron con un problema laboral y logramos un acuerdo muy justo en poco tiempo. Transparencia total con los honorarios."</p>
+<p class="font-bold text-primary">— María Laura G.</p>
+</div>
+<div class="bg-white p-8 border border-outline-variant/30 relative">
+<span class="material-symbols-outlined text-matte-gold/20 absolute top-4 right-4 text-6xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-on-surface-variant italic mb-6">"Ignacio es un abogado muy comprometido. Se nota que conocen los tribunales de Azul y Tandil a la perfección. Me sentí muy tranquila en todo el proceso."</p>
+<p class="font-bold text-primary">— Estela S.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto" id="faq">
+<h2 class="font-headline-md text-headline-md text-primary text-center mb-12">Preguntas Frecuentes</h2>
+<div class="space-y-4">
+<details class="group bg-white border border-outline-variant/30 rounded-lg">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary">
+                    ¿Tienen costo las consultas iniciales?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Sí, la consulta profesional tiene un costo inicial que se deduce de los honorarios finales en caso de iniciar el proceso legal con nosotros. Esto garantiza un análisis profundo y técnico de su situación.
+                </div>
+</details>
+<details class="group bg-white border border-outline-variant/30 rounded-lg">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary">
+                    ¿Cómo se calculan los honorarios?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Nos basamos en la Ley de Honorarios Profesionales vigente. Dependiendo del caso, podemos acordar un monto fijo, un porcentaje (cuota litis) o abonos mensuales para empresas.
+                </div>
+</details>
+<details class="group bg-white border border-outline-variant/30 rounded-lg">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary">
+                    ¿Atienden casos fuera de Tandil?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Nuestra base principal es Tandil, pero operamos en todo el Departamento Judicial Azul, incluyendo Olavarría, Azul, Rauch y localidades aledañas.
+                </div>
+</details>
+<details class="group bg-white border border-outline-variant/30 rounded-lg">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary">
+                    ¿Cuánto tiempo puede durar mi caso?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Los tiempos varían según la complejidad y la jurisdicción. Un acuerdo extrajudicial puede resolverse en semanas, mientras que un juicio civil puede llevar años. Siempre buscamos la vía más eficiente.
+                </div>
+</details>
+</div>
+</section>
+<!-- Final CTA Banner -->
+<section class="bg-primary py-24 px-margin-mobile text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-md text-white mb-6">¿Tenés una consulta legal?</h2>
+<p class="text-surface-variant/80 text-body-lg mb-10">No dejes pasar el tiempo. Una asesoría a tiempo puede evitar conflictos mayores a futuro.</p>
+<a class="gold-button px-12 py-5 rounded-lg font-bold text-headline-sm hover:scale-105 transition-transform shadow-xl inline-block" href="https://wa.me/542494600077" target="_blank">
+                Agendar consulta ahora
+            </a>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container mx-auto" id="contacto">
+<div class="grid lg:grid-cols-2 gap-16 items-start">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Escribinos</h2>
+<form class="space-y-6" id="contactForm">
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-bold text-primary mb-2">Nombre y Apellido</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-4 py-3 outline-none transition-colors" id="formNombre" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-primary mb-2">Teléfono</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-4 py-3 outline-none transition-colors" id="formTelefono" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-primary mb-2">Área de interés</label>
+<select class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-4 py-3 outline-none transition-colors" id="formArea">
+<option>Familia</option>
+<option>Laboral</option>
+<option>Civil y Comercial</option>
+<option>Otro</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-primary mb-2">Tu mensaje</label>
+<textarea class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-4 py-3 outline-none transition-colors" id="formMensaje" rows="4"></textarea>
+</div>
+<button class="bg-primary text-white px-8 py-4 rounded-lg font-bold hover:opacity-90 transition-all w-full md:w-auto" onclick="enviarFormWhatsApp()" type="button">Enviar consulta</button>
+</form>
+</div>
+<div class="space-y-8">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Datos de contacto</h2>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-matte-gold text-2xl">location_on</span>
+<div>
+<p class="font-bold text-primary">Dirección</p>
+<p class="text-on-surface-variant">Las Heras 549, B7000 Tandil, Provincia de Buenos Aires</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-matte-gold text-2xl">mail</span>
+<div>
+<p class="font-bold text-primary">Email</p>
+<p class="text-on-surface-variant">estudiojuridicogarciamacchi@gmail.com</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-matte-gold text-2xl">schedule</span>
+<div>
+<p class="font-bold text-primary">Horarios</p>
+<p class="text-on-surface-variant">Lun a Vie: 9:00 - 18:00 | Sáb: 9:00 - 13:00</p>
+</div>
+</div>
+</div>
+<div class="rounded-lg overflow-hidden border border-outline-variant/30 h-64 w-full">
+<iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Estudio+Jur%C3%ADdico+Garc%C3%ADa+Macchi+Ignacio+%26+Garc%C3%ADa+Macchi+Federico+Tandil&output=embed&hl=es&z=16" style="border:0;" width="100%"></iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary-container text-on-primary-container pt-20 pb-10">
+<div class="max-w-container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 lg:col-span-2">
+<img alt="Logo Footer" class="h-16 mb-6 brightness-0 invert" src="data:image/png;base64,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"/>
+<p class="text-surface-variant/70 max-w-sm mb-6">
+                        Tradición jurídica y compromiso profesional en la ciudad de Tandil. Brindamos soluciones legales con integridad y visión estratégica.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-surface-variant/20 flex items-center justify-center hover:bg-matte-gold hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">Notebook</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-surface-variant/20 flex items-center justify-center hover:bg-matte-gold hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6 font-label-caps tracking-widest">Navegación</h4>
+<ul class="space-y-4">
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#">Inicio</a></li>
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#areas">Áreas de práctica</a></li>
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#estudio">El estudio</a></li>
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#testimonios">Testimonios</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6 font-label-caps tracking-widest">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#">Aviso Legal</a></li>
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#">Política de Privacidad</a></li>
+<li><a class="text-surface-variant/70 hover:text-white transition-colors" href="#">Términos de Servicio</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 pt-10 text-center text-sm text-surface-variant/40">
+                © 2024 Estudio Jurídico García Macchi. Tradición jurídica en Tandil. Todos los derechos reservados.
+            </div>
+</div>
+</footer>
+<!-- WhatsApp Floating Button -->
+<a class="fixed bottom-8 right-8 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl z-[100] hover:scale-110 transition-transform" href="https://wa.me/542494600077" target="_blank">
+<svg class="w-8 h-8 fill-current" viewbox="0 0 448 512">
+<path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.4-8.6-44.5-27.4-16.4-14.6-27.5-32.8-30.7-38.3-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.6 5.5-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+</svg>
+</a>
+<script>
+function enviarFormWhatsApp() {
+  var nombre = document.getElementById('formNombre').value.trim();
+  var telefono = document.getElementById('formTelefono').value.trim();
+  var area = document.getElementById('formArea').value;
+  var mensaje = document.getElementById('formMensaje').value.trim();
+  var texto = 'Hola, me contacto desde el sitio web.\n'
+    + 'Nombre: ' + (nombre || '-') + '\n'
+    + 'Teléfono: ' + (telefono || '-') + '\n'
+    + 'Área: ' + area + '\n'
+    + 'Mensaje: ' + (mensaje || '-');
+  window.open('https://wa.me/542494600077?text=' + encodeURIComponent(texto), '_blank');
+}
+</script>
+</body></html>
